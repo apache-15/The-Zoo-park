@@ -1,0 +1,340 @@
+@font-face {
+  font-family: 'Comic Relief';
+  src: url('../fonts/ComicRelief-Regular.ttf') format('truetype');
+  font-weight: 400;
+}
+@font-face {
+  font-family: 'Comic Relief';
+  src: url('../fonts/ComicRelief-Bold.ttf') format('truetype');
+  font-weight: 700;
+}
+
+:root {
+  --color-bg: #FDFBF7;
+  --color-primary: #7E8F6E;
+  --color-accent: #8B3A22;
+  --color-heading: #5A4A42;
+  --color-text: #333333;
+  --color-white: #FFFFFF;
+  --color-shadow: rgba(0, 0, 0, 0.1);
+  --color-error: #C62828;
+  --color-gold: #D4A017;
+  --color-ice: #5FA8C9;
+  --color-text-muted: #666666;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Comic Relief', cursive;
+    background: var(--color-bg);
+    color: var(--color-text);
+}
+
+.hidden { display: none !important; }
+
+#header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1em;
+    padding: 0.9em 2.5em;
+    background: var(--color-primary);
+    color: var(--color-white);
+    flex-wrap: wrap;
+}
+.logo { font-weight: bold; }
+.user-name { opacity: 0.9; }
+
+main { max-width: 60em; margin: 2.5em auto; padding: 0 1.25em; text-align: center; }
+h2 { color: var(--color-heading); margin-bottom: 0.6em; }
+
+.card {
+    background: var(--color-white);
+    border: 0.1875em solid var(--color-primary);
+    border-radius: 1.25em;
+    padding: 2em;
+}
+
+/*Формы входа*/
+#screen-auth .card { max-width: 25em; margin: 0 auto; }
+.tabs { display: flex; gap: 0.5em; justify-content: center; margin-bottom: 1.2em; }
+.tab {
+    padding: 0.5em 1.2em;
+    border: 0.125em solid var(--color-primary);
+    border-radius: 1.5em;
+    background: none;
+    color: var(--color-primary);
+    font: inherit;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.tab.active, .tab:hover { background: var(--color-primary); color: var(--color-white); }
+
+form { display: flex; flex-direction: column; gap: 0.8em; }
+
+input {
+    padding: 0.6em;
+    border: 0.125em solid var(--color-primary);
+    border-radius: 0.6em;
+    background: var(--color-bg);
+    font: inherit;
+}
+input:focus { outline: none; box-shadow: 0 0 0 0.25em var(--color-accent); }
+
+.form-error { color: var(--color-error); min-height: 1.2em; }
+.hint-line { color: var(--color-text-muted); font-size: 0.9em; margin: 0.8em 0; }
+
+.row { display: flex; gap: 0.8em; justify-content: center; flex-wrap: wrap; }
+
+.btn {
+    padding: 0.6em 1.4em;
+    border: 0.125em solid var(--color-accent);
+    border-radius: 1.5em;
+    background: none;
+    color: var(--color-accent);
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.3s;
+}
+.btn:hover { background: var(--color-accent); color: var(--color-white); }
+.btn-small { padding: 0.35em 1em; font-size: 0.9em; }
+
+/*Карточки уровней*/
+.cards-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10em, 1fr));
+    gap: 1.2em;
+    margin: 1.5em 0;
+}
+.level { cursor: pointer; transition: 0.3s; }
+.level:hover { transform: translateY(-0.3em); box-shadow: 0 0.6em 1.5em var(--color-shadow); }
+.level.locked { opacity: 0.5; cursor: default; }
+.level.locked:hover { transform: none; box-shadow: none; }
+.stars { color: var(--color-gold); font-size: 1.4em; }
+
+/*Экран игры*/
+.game-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1em;
+    margin-bottom: 0.6em;
+    flex-wrap: wrap;
+}
+.game-title { font-weight: bold; color: var(--color-heading); }
+.timer { font-weight: bold; color: var(--color-accent); }
+
+.play-field {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(#EAF3F7, #FDFBF7);
+    border: 0.1875em solid var(--color-primary);
+    border-radius: 1.25em;
+}
+#field { height: 30em; }
+
+
+#field.frozen { outline: 0.25em solid var(--color-ice); outline-offset: -0.25em; }
+
+#sky { position: absolute; inset: 0; z-index: 1; }
+
+#stand {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 360px;
+    height: 16px;
+    margin-left: -180px;
+    background: var(--color-accent);
+    border-radius: 8px 8px 0 0;
+    z-index: 2;
+}
+#stand::before {
+    content: '';
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    width: 14px;
+    height: 410px;
+    margin-left: -7px;
+    background: var(--color-heading);
+    border-radius: 7px 7px 0 0;
+}
+
+#tower { position: absolute; bottom: 0; left: 50%; width: 0; height: 0; z-index: 3; }
+
+/*Кольца*/
+.ring {
+    position: absolute;
+    height: 44px;
+    line-height: 44px;
+    padding: 0 1.2em;
+    border-radius: 22px;
+    color: var(--color-white);
+    font-size: 20px;
+    font-weight: bold;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    white-space: nowrap;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0.2));
+    box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.35),
+                inset 0 -4px 0 rgba(0, 0, 0, 0.2),
+                0 3px 6px rgba(0, 0, 0, 0.25);
+    text-align: center;
+    cursor: pointer;
+}
+
+/* Подсветка при наведении (событие mouseover из game-sentence.js) */
+.ring.glow {
+  box-shadow: 0 0 0 0.25em rgba(255, 255, 255, 0.7), 0 3px 6px rgba(0, 0, 0, 0.25);
+}
+
+/* Бонусные кольца */
+.ring.special { font-size: 24px; }
+.ring.ice  { background-color: var(--color-ice); }
+.ring.gold { background-color: var(--color-gold); }
+
+/* Кольца башни — не интерактивны */
+.tower-ring { cursor: default; }
+
+/*=======================================ХАНОЙСКИЕ БАШНИ (game-hanoi.js)*/
+
+#hanoi-field { height: 26em; }
+
+/* Мачту и подставку первой игры в поле башен не рисуем */
+#hanoi-field #stand { display: none; }
+
+/* Полка во всю ширину поля */
+#hanoi-field::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 16px;
+    background: var(--color-accent);
+    border-radius: 8px 8px 0 0;
+    z-index: 3;
+}
+
+/* Колонки: три равные зоны приёма */
+#rods {
+    position: absolute;
+    top: 0;
+    bottom: 16px;/* пол зоны = верх полки */
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-around;
+    z-index: 2;
+}
+
+/* Широкая зона — сюда игрок будет отпускать кольца */
+.peg {
+    position: relative;
+    width: 30%;
+    height: 100%;
+}
+
+/* Узкий столбик внутри зоны */
+.rod {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 14px;
+    height: 250px;
+    margin-left: -7px;
+    background: var(--color-heading);
+    border-radius: 7px 7px 0 0;
+}
+
+/* Надпись над целевым стержнем */
+.peg.target::before {
+    content: 'сюда';
+    position: absolute;
+    top: 0.6em;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: var(--color-primary);
+    font-weight: bold;
+}
+
+/* Кольца башен: свои размеры, унаследованный вид от .ring */
+.hanoi-ring {
+    left: 50%;
+    height: 36px;
+    line-height: 36px;
+    font-size: 16px;
+    padding: 0;
+    border-radius: 18px;
+    cursor: default;
+}
+
+/* Подсветка зоны при перетаскивании (пригодится на следующем этапе) */
+.peg.can-drop .rod { background: var(--color-primary); }
+.peg.no-drop  .rod { background: var(--color-error); }
+
+
+/* Счётчик ходов в углу поля */
+.field-info {
+    position: absolute;
+    top: 0.6em;
+    left: 1em;
+    color: var(--color-heading);
+    font-weight: bold;
+    z-index: 4;
+}
+
+/*Анимации*/
+@keyframes ring-pop {
+  from { transform: scale(0.4); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+.tower-ring { animation: ring-pop 0.25s ease-out; }
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25%      { transform: translateX(-0.4em); }
+    75%      { transform: translateX(0.4em); }
+}
+.ring.shake { animation: shake 0.4s; }
+
+@keyframes modal-in {
+    from { transform: translateY(-2em) scale(0.9); opacity: 0; }
+    to   { transform: translateY(0) scale(1); opacity: 1; }
+}
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+.modal {
+    background: var(--color-white);
+    border: 0.1875em solid var(--color-primary);
+    border-radius: 1.25em;
+    padding: 2em 2.5em;
+    max-width: 24em;
+    animation: modal-in 0.35s ease-out;
+}
+.modal .stars { font-size: 2.2em; margin: 0.4em 0; }
+.modal .row { margin-top: 1.2em; }
+
+/*Адаптивность*/
+@media (max-width: 640px) {
+    #header { padding: 0.7em 1em; justify-content: center; }
+    main { margin: 1.2em auto; padding: 0 0.6em; }
+    .card { padding: 1.2em; }
+    #field { height: 24em; }
+    #hanoi-field { height: 20em; }
+    .ring { height: 36px; line-height: 36px; font-size: 16px; border-radius: 18px; }
+    #stand { width: 260px; margin-left: -130px; }
+    #stand::before { height: 260px; }
+    .rod { height: 190px; }
+}

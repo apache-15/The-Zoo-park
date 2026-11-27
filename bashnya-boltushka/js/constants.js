@@ -1,0 +1,183 @@
+//  КОНСТАНТЫ
+
+//Ключи localStorage
+const USERS_KEY = 'bashnya_users';//все пользователи
+const CURRENT_KEY = 'bashnya_current';//текущий пользователь
+
+//Оформление колец
+const RING_COLORS = ['#d4a31b', '#C2823F', '#6e00fd', '#9A6A8C', '#f503a4', '#aa1717'];
+
+//Сложности
+const DIFFICULTIES = [
+    { id: 'easy',   name: 'Лёгкий' },
+    { id: 'normal', name: 'Средний'},
+    { id: 'hard',   name: 'Сложный'}
+];
+
+//Уровни под сложностью: 3 мини-игры
+const GAMES = [
+    { id: 'sentence', name: 'Дождь слов',      desc: 'Ловите падающие слова и собирайте предложение' },
+    { id: 'hanoi',    name: 'Ханойские башни', desc: 'Перенесите пирамидку колец на правый стержень' },
+    { id: 'pairs',    name: 'Парные кольца',   desc: 'Находите пары: английское слово и перевод' }
+];
+
+// Версий (вариантов) у каждого уровня — для реиграбельности
+const VARIANTS_COUNT = 20;
+
+//Запасные слова для игры «Дождь слов» (мусор в общем пуле)
+const EXTRA_WORDS = ['cat', 'run', 'big', 'red', 'and', 'but', 'with', 'apple',
+  'happy', 'water', 'table', 'in', 'yesterday', 'beautiful', 'tomorrow',
+  'morning', 'friend', 'city', 'green', 'me', 'always', 'small', 'lunch', 'tree'];
+
+//Настройки мини-игры 1 «Дождь слов» по сложностям
+// speed — скорость падения (px/с), interval — каждые сколько секунд новое кольцо,
+// wait — макс. ожидание нужного слова (сек), freeze — длительность заморозки (сек)
+const SENTENCE_SETTINGS = {
+    easy:   { speed: 90,  interval: 1.0, wait: 3,   freeze: 4, time: 20 },
+    normal: { speed: 140, interval: 0.9, wait: 3.5, freeze: 3, time: 30 },
+    hard:   { speed: 190, interval: 0.8, wait: 4,   freeze: 2.5, time: 40 }
+};
+
+//Настройки игры 2 «Ханойские башни»
+// rings — число колец, time — лимит времени (сек), optimum = 2^n − 1 ходов
+const HANOI_SETTINGS = {
+    easy:   { rings: 4, time: 4 * 60, optimum: 15 },
+    normal: { rings: 5, time: 5 * 60, optimum: 31},
+    hard:   { rings: 6, time: 6 * 60, optimum: 63 }
+};
+
+// Вид колец в ханое (px): ширина самого узкого кольца, прибавка на размер, шаг по высоте
+const HANOI_VIEW = { minW: 80, wStep: 26, step: 38};
+
+//  ДАННЫЕ ДЛЯ ИГРЫ 1: предложения, 20 версий на сложность
+//  easy — 4 слова, normal — 6 слов, hard — 8 слов
+
+const SENTENCES = {
+    easy: [
+        { ru: 'Я люблю читать', en: 'I like to read' },
+        { ru: 'Она ходит в школу', en: 'She goes to school' },
+        { ru: 'Кот спит', en: 'The cat is sleeping' },
+        { ru: 'Я пью горячий чай', en: 'I drink hot tea' },
+        { ru: 'Мы живём в Москве', en: 'We live in Moscow' },
+        { ru: 'Он хорошо играет в футбол', en: 'He plays football well' },
+        { ru: 'Моей сестре нравится музыка', en: 'My sister likes music' },
+        { ru: 'Солнце яркое', en: 'The sun is bright' },
+        { ru: 'Она читает много книг', en: 'She reads many books' },
+        { ru: 'Собака бегает быстро', en: 'The dog runs fast' },
+        { ru: 'Я ем яблоко', en: 'I eat an apple' },
+        { ru: 'Мой друг добрый', en: 'My friend is kind' },
+        { ru: 'Мы едем на автобусе', en: 'We go by bus' },
+        { ru: 'Птицы поют песни', en: 'The birds sing songs' },
+        { ru: 'Я люблю мою семью', en: 'I love my family' },
+        { ru: 'Мы смотрим телевизор вместе', en: 'We watch TV together' },
+        { ru: 'Мой папа водит машину аккуратно', en: 'My father drives carefully' },
+        { ru: 'Дети любят мороженое', en: 'Children like ice cream' },
+        { ru: 'Сад красивый', en: 'The garden is beautiful' },
+        { ru: 'Я иногда пишу письма', en: 'I write letters sometimes' }
+    ],
+    normal: [
+        { ru: 'У моего брата есть большая собака', en: 'My brother has a big dog' },
+        { ru: 'Она ходит в школу каждый день', en: 'She goes to school every day' },
+        { ru: 'Мы часто играем в футбол после школы', en: 'We often play football after school' },
+        { ru: 'Мне нравится читать интересные книги', en: 'I like to read interesting books' },
+        { ru: 'Моя мама готовит вкусный ужин', en: 'My mother cooks a tasty dinner' },
+        { ru: 'Они живут в маленьком городе', en: 'They live in a small town' },
+        { ru: 'Я обычно пью чай с молоком', en: 'I usually drink tea with milk' },
+        { ru: 'Мой папа работает в банке', en: 'My father works in a bank' },
+        { ru: 'Мы часто навещаем нашу дорогую бабушку', en: 'We often visit our dear grandmother' },
+        { ru: 'Мои друзья любят плавать летом', en: 'My friends like swimming in summer' },
+        { ru: 'Наш учитель очень хорошо говорит по-английски', en: 'Our teacher speaks English very well' },
+        { ru: 'Я делаю уроки каждый вечер', en: 'I do my homework every evening' },
+        { ru: 'Вчера мы смотрели интересный фильм', en: 'Yesterday we watched an interesting film' },
+        { ru: 'Поезд прибывает утром', en: 'The train arrives in the morning' },
+        { ru: 'Мой кот спит на диване', en: 'My cat sleeps on the sofa' },
+        { ru: 'Они гуляют в парке вместе', en: 'They walk in the park together' },
+        { ru: 'Я хочу новый синий велосипед', en: 'I want a new blue bike' },
+        { ru: 'Наш учитель даёт нам интересные задания', en: 'Our teacher gives us interesting tasks' },
+        { ru: 'Дети играют во дворе', en: 'The children play in the yard' },
+        { ru: 'Погода тёплая и солнечная', en: 'The weather is warm and sunny' }
+    ],
+    hard: [
+        { ru: 'Мои друзья часто играют в футбол после уроков', en: 'My friends often play football after the lessons' },
+        { ru: 'Она ездит в школу на автобусе каждое утро', en: 'She goes to school by bus every morning' },
+        { ru: 'Мне нравится читать интересные книги о космосе', en: 'I like to read interesting books about space' },
+        { ru: 'Моя семья любит проводить лето в деревне', en: 'My family likes spending summer in the village' },
+        { ru: 'Дети играют в интересную игру на улице', en: 'The children are playing an interesting game outside' },
+        { ru: 'Мы обычно навещаем бабушку и дедушку каждое воскресенье', en: 'We usually visit our grandparents every Sunday afternoon' },
+        { ru: 'Он никогда не забывает позвонить своей маме', en: 'He never forgets to call his dear mother' },
+        { ru: 'Моя сестра хочет когда-нибудь стать врачом', en: 'My sister wants to become a doctor someday' },
+        { ru: 'Мы обычно ужинаем вместе в семь часов', en: 'We usually have dinner together at seven o\'clock' },
+        { ru: 'Студенты готовятся к важному экзамену', en: 'The students are preparing for an important exam' },
+        { ru: 'Летом папа возит нас на озеро', en: 'In summer dad drives us to the lake' },
+        { ru: 'Она всегда помогает младшему брату с уроками', en: 'She always helps her little brother with homework' },
+        { ru: 'В нашей школьной библиотеке много интересных старых книг', en: 'Our school library has many interesting old books' },
+        { ru: 'Я люблю слушать музыку перед сном', en: 'I like to listen to music before bed' },
+        { ru: 'Они собираются построить большой дом', en: 'They are going to build a big house' },
+        { ru: 'Моя бабушка всегда печёт очень вкусные яблочные пироги', en: 'My grandmother always bakes very tasty apple pies' },
+        { ru: 'После ужина мы часто гуляем в парке', en: 'After dinner we often walk in the park' },
+        { ru: 'Поезд из Москвы прибывает в девять часов', en: 'The train from Moscow arrives at nine o\'clock' },
+        { ru: 'Мой лучший друг живёт в большом городе', en: 'My best friend lives in a big city' },
+        { ru: 'Мы учим английский, чтобы путешествовать по миру', en: 'We are learning English to travel the world' }
+    ]
+};
+
+//  ДАННЫЕ ДЛЯ ИГРЫ 3 «ПАРНЫЕ КОЛЬЦА» (запас — игра в разработке)
+const PAIRS_DICTIONARY = [
+    { en: 'eat',    ru: 'есть' },
+    { en: 'drink',  ru: 'пить' },
+    { en: 'sleep',  ru: 'спать' },
+    { en: 'run',    ru: 'бегать' },
+    { en: 'jump',   ru: 'прыгать' },
+    { en: 'read',   ru: 'читать' },
+    { en: 'write',  ru: 'писать' },
+    { en: 'sing',   ru: 'петь' },
+    { en: 'dance',  ru: 'танцевать' },
+    { en: 'swim',   ru: 'плавать' },
+    { en: 'play',   ru: 'играть' },
+    { en: 'cook',   ru: 'готовить' },
+    { en: 'draw',   ru: 'рисовать' },
+    { en: 'laugh',  ru: 'смеяться' },
+    { en: 'cry',    ru: 'плакать' },
+    { en: 'think',  ru: 'думать' },
+    { en: 'speak',  ru: 'говорить' },
+    { en: 'listen', ru: 'слушать' },
+    { en: 'watch',  ru: 'смотреть' },
+    { en: 'help',   ru: 'помогать' },
+    { en: 'cat',    ru: 'кот' },
+    { en: 'dog',    ru: 'собака' },
+    { en: 'bird',   ru: 'птица' },
+    { en: 'fish',   ru: 'рыба' },
+    { en: 'horse',  ru: 'лошадь' },
+    { en: 'house',  ru: 'дом' },
+    { en: 'tree',   ru: 'дерево' },
+    { en: 'flower', ru: 'цветок' },
+    { en: 'sun',    ru: 'солнце' },
+    { en: 'moon',   ru: 'луна' },
+    { en: 'star',   ru: 'звезда' },
+    { en: 'rain',   ru: 'дождь' },
+    { en: 'snow',   ru: 'снег' },
+    { en: 'wind',   ru: 'ветер' },
+    { en: 'road',   ru: 'дорога' },
+    { en: 'bridge', ru: 'мост' },
+    { en: 'book',   ru: 'книга' },
+    { en: 'pen',    ru: 'ручка' },
+    { en: 'table',  ru: 'стол' },
+    { en: 'chair',  ru: 'стул' }
+];
+
+//Правила начисления звёзд по числу ошибок
+const STARS_RULES = { max: 3, twoStarMistakes: 2 };
+
+//
+const MESSAGES = {
+    helloNew: 'Добро пожаловать',
+    helloBack: 'С возвращением',
+    nameRule: 'Имя: 3–15 символов (буквы, цифры, _)',
+    passRule: 'Пароль: минимум 4 символа',
+    nameTaken: 'Это имя уже занято',
+    noUser: 'Пользователь не найден',
+    badPass: 'Неверный пароль',
+    winTitle: 'Уровень пройден!',
+    loseTitle: 'Время вышло!',
+    timeLeft: 'Время: '
+};
