@@ -126,7 +126,7 @@ zone3.addEventListener('drop', function(e) {
     }
 });
 
-// Возврат в Z2
+//Возврат в Z2
 zone2.addEventListener('dragover', function(e) {
     e.preventDefault(); 
 });
@@ -152,7 +152,7 @@ zone2.addEventListener('drop', function(e) {
 
         var draggedKey = draggedElement.innerText.split(' ')[0]; 
 
-        // 4. Ищем все блоки в Зоне 2, чтобы найти нужное место
+        
         var allBlocks = zone2.querySelectorAll('.word-block');
         var inserted = false;
 

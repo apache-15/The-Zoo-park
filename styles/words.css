@@ -104,6 +104,7 @@ body {
     gap: 0.75em;
     min-height: 400px;
     align-content: flex-start;
+    
 }
 
 .zone-1 {
@@ -166,6 +167,7 @@ body {
 
     width: 10em;
     height: 2.5em;
+    margin: 0%;
     
     white-space: nowrap; /* без переносов */
     overflow: hidden;
