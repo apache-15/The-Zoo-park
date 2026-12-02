@@ -25,6 +25,11 @@ function show(id) {
     $(id).classList.remove('hidden');
 }
 
+// Случайный цвет кольца(из константного набора)
+function randomRingColor() {
+    return RING_COLORS[Math.floor(Math.random() * RING_COLORS.length)];
+}
+
 //Таймер
 const timer = { id: null, left: 0, onEnd: null };
 

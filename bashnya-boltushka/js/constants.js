@@ -143,6 +143,7 @@ const MESSAGES = {
     badPass: 'Неверный пароль',
     winTitle: 'Уровень пройден!',
     loseTitle: 'Время вышло!',
+    loseBuilder: 'Башня рухнула!',
     timeLeft: 'Время: '
 };
 
@@ -168,4 +169,4 @@ const BUILDER_SPEED_SPREAD = 0.08;
 const BUILDER_MAX_MISTAKES = 3;
 
 // Размеры в пикселях: самая большая высота этажа, запас под висящий блок и зазор над башней
-const BUILDER_VIEW = { maxFloorHeight: 44, topReserve: 40, hangGap: 0.6 };
+const BUILDER_VIEW = { maxFloorHeight: 44, topReserve: 40, hangGap: 5 };

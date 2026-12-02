@@ -317,6 +317,7 @@ input:focus { outline: none; box-shadow: 0 0 0 0.25em var(--color-accent); }
     top: 0.6em;
     left: 1em;
     color: var(--color-heading);
+    font-size: 1.4em;
     font-weight: bold;
     z-index: 4;
 }

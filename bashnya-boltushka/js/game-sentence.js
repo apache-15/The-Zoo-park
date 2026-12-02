@@ -120,7 +120,7 @@ function createRing(word) {
     const el = document.createElement('div');
     el.className = 'ring';
     el.textContent = word;
-    el.style.backgroundColor = RING_COLORS[Math.floor(Math.random() * RING_COLORS.length)];
+    el.style.backgroundColor = randomRingColor();
     $('sky').appendChild(el);
     el.style.left = Math.random() * ($('field').clientWidth - el.offsetWidth) + 'px';
     el.style.top = '-44px';
