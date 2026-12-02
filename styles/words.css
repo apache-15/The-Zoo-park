@@ -118,6 +118,7 @@ body {
 /* ЭЛЕМЕНТЫ ВНУТРИ ЗОНЫ 1 */
 .input-group {
     display: flex;
+    flex-direction: column;
     gap: 1em;
 }
 

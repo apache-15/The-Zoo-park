@@ -112,18 +112,33 @@ zone3.addEventListener('drop', function(e) {
     e.preventDefault();
     
     if (draggedElement) {
-        draggedElement.style.backgroundColor = '#d3d3d3'; 
-        draggedElement.style.border = '1px solid #999'; 
+        
 
         var zoneRect = zone3.getBoundingClientRect();
         var dropX = e.clientX - zoneRect.left;
         var dropY = e.clientY - zoneRect.top;
 
+        
+
         draggedElement.style.left = (dropX - draggedElement.offsetWidth / 2) + 'px';
         draggedElement.style.top = (dropY - draggedElement.offsetHeight / 2) + 'px';
 
+        if(e.clientX - (draggedElement.offsetWidth/2)<zoneRect.left){
+            draggedElement.style.backgroundColor = '#ff0000'; 
+            draggedElement.style.border = '1px solid #ff0000'; 
+        }
+        else{
+            draggedElement.style.backgroundColor = '#d3d3d3'; 
+            draggedElement.style.border = '1px solid #999';
+        }
+
+        
+
         zone3.appendChild(draggedElement);
+
+        
     }
+    
 });
 
 //Возврат в Z2

@@ -16,12 +16,12 @@ let gameDiff = '';// сложность этой игры (нужна в win)
 let sentenceField = null;// поле игры
 let sentenceSky = null;
 
-// Запуск  i — индекс уровня
+// Запуск  i - индекс уровня
 function startSentenceGame(diff, i) {
 
     const sentence = SENTENCES[diff][Math.floor(Math.random() * VARIANTS_COUNT)];
 
-  // Настройки: базовые для сложности × усиление уровня
+  //Настройки
     level = {
         speed: SENTENCE_SETTINGS[diff].speed,
         interval: SENTENCE_SETTINGS[diff].interval,
@@ -41,7 +41,7 @@ function startSentenceGame(diff, i) {
     sinceNeeded = 0;
     frozenUntil = 0;
 
-    // Строим поле заново на каждый запуск
+    //cтроим поле заново на каждый запуск
     $('game-area').innerHTML =
         '<div id="field" class="play-field">' +
         '<div id="sky"></div>' +
@@ -52,8 +52,8 @@ function startSentenceGame(diff, i) {
     sentenceField = $('field');
     sentenceSky = $('sky');
 
-    $('game-title').textContent = GAMES[0].name + ' · уровень ' + (i + 1);
-    $('game-hint').textContent = 'Соберите по переводу: ' + sentence.ru;
+    $('game-title').textContent = GAMES[0].name + ' · уровень ' + (i + 1)+ ' · соберите по переводу';
+    $('game-hint').textContent = sentence.ru;
 
     show('screen-game');
     
@@ -189,7 +189,7 @@ function clickRing(ring) {
 }
 
 function addToTower(word, color) {
-    const width = Math.round(320 - step * (320 - 160) / Math.max(words.length - 1, 1));
+    const width = Math.round(400 - step * (400 - 200) / Math.max(words.length - 1, 1));
     const el = document.createElement('div');
     el.className = 'ring tower-ring';
     el.textContent = word;

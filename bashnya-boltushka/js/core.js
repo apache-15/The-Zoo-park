@@ -2,7 +2,8 @@
 
 const $ = id => document.getElementById(id);
 
-let running = false; // общий флаг «игра активна» — гасится из любой точки
+let running = false;
+let teacherMode = localStorage.getItem(TEACHER_KEY) === '1';
 
 //Хранилище
 function getUsers() {
@@ -60,22 +61,25 @@ function updateTimerView() {
     if (el) el.textContent = MESSAGES.timeLeft + Math.max(timer.left, 0) + ' с';
 }
 
-//Модальное окно результата (CSS-анимация появления)
+function starsHtml(count) {
+    let html = '';
+    for (let i = 0; i < STARS_RULES.max; i++) {
+        html += '<img src="' + STAR_IMG + '" class="star' + (i < count ? '' : ' off') + '">';
+    }
+    return html;
+}
+
+//Модальное окно результата
 function showResult(title, stars, onAgain) {
     stopTimer();
 
     const overlay = document.createElement('div');
     overlay.className = 'modal-overlay';
 
-    let starsLine = '';
-    for (let i = 0; i < STARS_RULES.max; i++) {
-        starsLine += i < stars ? '★' : '☆';
-    }
-
     overlay.innerHTML =
         '<div class="modal">' +
         '<h2>' + title + '</h2>' +
-        '<p class="stars">' + starsLine + '</p>' +
+        '<p class="stars">' + starsHtml(stars) + '</p>' +
         '<div class="row">' +
             '<button class="btn" id="btn-again">Ещё раз</button>' +
             '<button class="btn" id="btn-to-menu">В меню</button>' +
@@ -99,10 +103,25 @@ function showResult(title, stars, onAgain) {
 function stopGame() {
     running = false;
     stopTimer();
+    const info = $('hanoi-info');
+    if (info) info.textContent = '';
 }
 
 //Навигация «назад» (кнопки выхода из игры вызывают её)
 function goHome() {
     stopGame();
     showMenu();
+}
+
+//универсальное модальное окно
+function openModal(html, wide) {
+    const overlay = document.createElement('div');
+    overlay.className = 'modal-overlay';
+    overlay.innerHTML =
+        '<div class="modal' + (wide ? ' modal-wide' : '') + '">' +
+        html +
+        '<div class="row"><button class="btn" id="btn-modal-close">Закрыть</button></div>' +
+        '</div>';
+    document.body.appendChild(overlay);
+    $('btn-modal-close').onclick = () => overlay.remove();
 }

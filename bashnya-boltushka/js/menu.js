@@ -39,7 +39,7 @@ function showLevels() {
         // Лёгкий уровень открыт всегда; остальные — если та же игра
         // на предыдущей сложности пройдена хотя бы на одну звезду
         const prevId = dIndex > 0 ? DIFFICULTIES[dIndex - 1].id : null;
-        const opened = prevId === null || u.stars[prevId][i] > 0;
+        const opened = teacherMode || prevId === null || u.stars[prevId][i] > 0;
 
         const card = document.createElement('div');
         card.className = 'card level';
@@ -48,20 +48,21 @@ function showLevels() {
             card.innerHTML =
                 '<h3>' + g.name + '</h3>' +
                 '<p>' + g.desc + '</p>' +
-                '<p class="stars">' + '★'.repeat(stars) + '☆'.repeat(3 - stars) + '</p>';
+                '<p class="stars">' + starsHtml(stars) + '</p>';
                 
             card.onclick = () => {
                 if (g.id === 'sentence') startSentenceGame(currentDiff, i);
                 else if(g.id === 'hanoi') startHanoiGame(currentDiff,i);
-                else showStub(g.name);
+                else if (g.id === 'builder') startBuilderGame(currentDiff, i);
             };
-        } else {
+        } 
+        else {
             card.classList.add('locked');
             card.innerHTML =
                 '<h3>' + g.name + '</h3>' +
                 '<p>' + g.desc + '</p>' +
-                '<p class="stars">' + '★'.repeat(stars) + '☆'.repeat(3 - stars) + '</p>' +
-                '<p>🔒 Пройдите эту игру на предыдущей сложности</p>';
+                '<p class="stars">' + starsHtml(stars) + '</p>' +
+                '<p> Пройдите эту игру на предыдущей сложности</p>';
         }
 
         box.appendChild(card);
@@ -70,16 +71,11 @@ function showLevels() {
     show('screen-levels');
 }
 
-// Заглушка для игры 3 (пока в разработке)
-function showStub(name) {
-    const overlay = document.createElement('div');
-    overlay.className = 'modal-overlay';
-    overlay.innerHTML =
-        '<div class="modal">' +
-        '<h2>' + name + '</h2>' +
-        '<p>Мини-игра в разработке — появится на следующем этапе.</p>' +
-        '<div class="row"><button class="btn" id="btn-stub-ok">Понятно</button></div>' +
-        '</div>';
-    document.body.appendChild(overlay);
-    $('btn-stub-ok').onclick = () => overlay.remove();
+function showRules() {
+
+    let html = '<h2>Правила</h2><p>' + RULES_GENERAL + '</p>';
+    GAMES.forEach(g => {
+        html += '<h3>' + g.name + '</h3><p>' + g.rules + '</p>';
+    });
+    openModal(html, true);
 }

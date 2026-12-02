@@ -51,6 +51,8 @@ const quizData = [
     }
 ];
 
+
+
 const questionsArea = document.getElementById('questions-area');
 const endTitle = document.getElementById('end-title');
 const statsElement = document.getElementById('stats');

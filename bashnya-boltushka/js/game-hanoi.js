@@ -51,7 +51,7 @@ function startHanoiGame(diff,i){
     $('game-area').appendChild(field);
 
     $('game-title').textContent = GAMES[1].name + ' · уровень ' + (i + 1);
-    $('game-hint').textContent = 'Перенесите все кольца на стержень «сюда». Большое нельзя класть на маленькое.';
+    $('game-hint').textContent = 'Перенесите башню  на стержень «сю да»';
 
     function restart() {
         startHanoiGame(diff, i);
