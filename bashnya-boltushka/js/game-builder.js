@@ -22,7 +22,7 @@ let builderLoopActive = false;
 let builderLastTime = 0;// время прошлого кадра
 
 function builderRestart() {
-        startBuilderGame(diff, i);
+        startBuilderGame(builderDiff, builderIndex);
 }
 
 function startBuilderGame(diff, i){
@@ -120,14 +120,9 @@ function updateBuilderInfo() {
     builderInfo.innerHTML = 'Этаж: ' + builderFloorsDone + ' из ' + builderFloorsToBuild + ' ' + starsHtml(livesLeft);
 }
 
-// Идёт ли именно эта игра (при старте другой игры наше поле удаляется со страницы)
-function builderIsActive() {
-    return running && builderField !== null && builderField.isConnected;
-}
-
 document.addEventListener('keydown', function(e){
 
-    if(e.code!== 'Space' || !builderIsActive()) return;
+    if(e.code!== 'Space' || !running || !$('builder-field')) return;
     if(builderHolding || !builderBlock) return; // при удержании клавиши события повторяются, второй раз не стартуем
     
     builderHolding = true;
@@ -141,7 +136,7 @@ document.addEventListener('keydown', function(e){
 });
 
 document.addEventListener('keyup', function(e){
-    if(e.code!=="Space" || !builderIsActive()) return;
+    if(e.code!=="Space" || !running || !$('builder-field')) return;
     if(!builderHolding) return;
 
     builderHolding = false;
@@ -221,17 +216,13 @@ function builderMistake(){
 
     setTimeout(function () {
         failedBlock.remove();
-        if (running && builderField.isConnected) createHangingBlock();
+        if (running ) createHangingBlock();
     }, 400);
 }
 
 function builderLose() {
     running = false;
     stopTimer();
-
-    function restart() {
-        startBuilderGame(builderDiff, builderIndex);
-    }
 
     showResult(MESSAGES.loseBuilder, 0, builderRestart);
 }
