@@ -57,6 +57,62 @@ body {
 #header .btn:hover,
 #header .btn.active { background: var(--color-white); color: var(--color-accent); }
 
+/* Обёртка бургера — якорь для выпадающего меню */
+.burger-wrap { position: relative; }
+
+/* Кнопка-иконка: три полоски */
+.burger {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.28em;
+    width: 2.4em;
+    height: 2.4em;
+    padding: 0.5em;
+    background: none;
+    border: 0.125em solid var(--color-white);
+    border-radius: 0.6em;
+    cursor: pointer;
+}
+.burger span {
+    display: block;
+    height: 0.18em;
+    background: var(--color-white);
+}
+
+/* Выпадающее меню */
+.burger-menu {
+    position: absolute;
+    top: calc(100% + 0.5em);
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4em;
+    min-width: 14em;
+    padding: 0.6em;
+    background: var(--color-white);
+    border: 0.1875em solid var(--color-primary);
+    border-radius: 1em;
+    box-shadow: 0 0.6em 1.5em var(--color-shadow);
+    z-index: 50;
+}
+
+/* Кнопки внутри бургера */
+#header .burger-menu .btn {
+    color: var(--color-accent);
+    border-color: var(--color-primary);
+    text-align: left;
+}
+
+#header .burger-menu .btn:hover, 
+#header .burger-menu .btn.active{
+    background: var(--color-accent);
+    color: var(--color-white);
+    border-color: var(--color-accent);
+}
+
+
+
 main {
     flex: 1;/* main забирает всё место под шапкой */
     min-height: 0;
@@ -347,7 +403,23 @@ input:focus { outline: none; box-shadow: 0 0 0 0.25em var(--color-accent); }
     animation: modal-in 0.35s ease-out;
 }
 
-.modal-wide { width: 90vw; max-width: 64em; text-align: left; }
+.modal-wide { 
+    width: 90vw; 
+    max-width: 64em; 
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-body{
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    padding-right: 0.3em;
+}
+
 .modal h3 { color: var(--color-heading); margin-top: 0.8em; }
 .modal p { line-height: 1.5; }
 .modal .stars { font-size: 2.2em; margin: 0.4em 0; }
@@ -361,10 +433,16 @@ input:focus { outline: none; box-shadow: 0 0 0 0.25em var(--color-accent); }
     vertical-align: top;
 }
 
+.table-scroll{
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
 /*Адаптивность*/
 @media (max-width: 640px) {
     #header { grid-template-columns: 1fr; justify-items: center; padding: 0.7em 1em; }
     .nav { justify-content: center; }
+    .burger-menu { right: auto; left: 50%; transform: translateX(-50%); }
     main { margin: 1.2em auto; padding: 0 0.6em; }
     .card { padding: 1.2em; }
     .game-panel { grid-template-columns: 1fr; justify-items: center; }
@@ -376,11 +454,8 @@ input:focus { outline: none; box-shadow: 0 0 0 0.25em var(--color-accent); }
     .rod { height: 190px; }
 
     .modal-wide {
-        max-height: 90dvh;
-        overflow-y: auto;
-        -webkit-overflow-scrolling: touch;
-        overscroll-behavior: contain;
-        padding: 1.2em 1.2em;
+        width: 94vw;
+        padding: 1em;
     }
 
     .modal-wide .rating-table {

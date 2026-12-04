@@ -10,15 +10,22 @@
 
   <!-- видна всегда после входа -->
   <header id="header" class="hidden">
-      <div calss="logo">
+      <div class="logo">
         <img src="images/tower.png" class="logo-img">
         <span class="logo-text">Башня-болтушка</span>
       </div>
       <span id="user-name" class="user-name"></span>
       <nav class="nav">
-        <button class="btn btn-small" id="btn-rating">Рейтинг</button>
-        <button class="btn btn-small" id="btn-rules">Правила</button>
-        <button class="btn btn-small" id="btn-teacher">Режим преподавателя</button>
+        <div class="burger-wrap">
+          <button class="burger" id="btn-burger" aria-label="Меню" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+          <div class="burger-menu hidden" id="burger-menu">
+            <button class="btn btn-small" id="btn-rating">Рейтинг</button>
+            <button class="btn btn-small" id="btn-rules">Правила</button>
+            <button class="btn btn-small" id="btn-teacher">Режим преподавателя</button>
+          </div>
+        </div>
         <button class="btn btn-small" id="btn-menu-nav">На главную</button>
         <button class="btn btn-small" id="btn-logout">Выйти из аккаунта</button>
       </nav>

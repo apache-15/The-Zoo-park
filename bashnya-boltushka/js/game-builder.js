@@ -202,7 +202,7 @@ function builderPlaceBlock(){
 //Ошибка
 function builderMistake(){
     builderMistakes++;
-    updateBuilderInfo;
+    updateBuilderInfo();
 
     const failedBlock = builderBlock;
     builderBlock = null;

@@ -136,8 +136,8 @@ function openModal(html, wide) {
     const overlay = document.createElement('div');
     overlay.className = 'modal-overlay';
     overlay.innerHTML =
-        '<div class="modal' + (wide ? ' modal-wide' : '') + '">' +
-        html +
+        '<div class="modal' + (wide ? ' modal-wide' : '') + '">' + 
+        '<div class="modal-body">'+ html + '</div>'+
         '<div class="row"><button class="btn" id="btn-modal-close">Закрыть</button></div>' +
         '</div>';
     document.body.appendChild(overlay);
