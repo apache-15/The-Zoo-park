@@ -205,7 +205,7 @@ input:focus { outline: none; box-shadow: 0 0 0 0.25em var(--color-accent); }
 
 
 #screen-game { flex: 1; display: flex; flex-direction: column; min-height: 0; }
-#game-area { flex: 1; display: flex; min-height: 24em; }
+#game-area { flex: 1; display: flex; height: auto; min-height: 70%; }
 
 .play-field {
     flex: 1;
@@ -444,7 +444,7 @@ input:focus { outline: none; box-shadow: 0 0 0 0.25em var(--color-accent); }
 /*Компактная игра: узкий экран (телефон) и низкий экран (телефон лёжа)*/
 @media (max-width: 640px), (max-height: 500px) {
 
-    #game-area { min-height: 19em; }
+    #game-area { min-height: 60%; }
 
     /* Кольца Дождя слов */
     .ring { height: 30px; line-height: 30px; font-size: 14px; border-radius: 15px; padding: 0 0.8em; }
@@ -508,23 +508,3 @@ input:focus { outline: none; box-shadow: 0 0 0 0.25em var(--color-accent); }
     .modal-wide p  { font-size: 0.85em; line-height: 1.35; }
 }
 
-/* Телефон лёжа (широкий, но низкий экран)*/
-@media (min-width: 641px) and (max-height: 500px) {
-
-    #header { padding: 0.3em 1em; }
-    .logo-img { height: 2em; }
-    .logo-text { font-size: 1.1em; }
-    .user-name { font-size: 1.1em; }
-    main { margin: 0.5em auto; }
-
-    /* Поле ниже, кольца Дождя слов мельче, чтобы игра влезала в экран без прокрутки */
-    #game-area { min-height: 15em; }
-    .ring:not(.hanoi-ring) { height: 26px; line-height: 26px; font-size: 13px; border-radius: 13px; }
-
-    /* Панель игры снова в одну строку */
-    .game-panel {
-        grid-template-columns: 1fr auto 1fr;
-        grid-template-areas: "btn center timer";
-    }
-    .modal-wide { padding: 1em 1.5em; }
-}
