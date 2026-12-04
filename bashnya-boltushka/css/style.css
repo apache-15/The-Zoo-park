@@ -237,7 +237,7 @@ input:focus { outline: none; box-shadow: 0 0 0 0.25em var(--color-accent); }
     bottom: 16px;
     left: 50%;
     width: 14px;
-    height: min(410px, calc(100%-56px));
+    height: min(410px, calc(100% - 56px));
     margin-left: -7px;
     background: var(--color-heading);
     border-radius: 7px 7px 0 0;
@@ -452,7 +452,7 @@ input:focus { outline: none; box-shadow: 0 0 0 0.25em var(--color-accent); }
 
     /* Подставка и мачта: мачта «до потолка», лишнее обрезает поле */
     #stand { width: 240px; margin-left: -120px; }
-    #stand::before { height: 100vh; }
+    #field::before { height: 90vh; }
 
     /* Ханойские башни: зоны чуть шире, стержни ниже, кольца подгоняет JS */
     .peg { width: 32%; }
