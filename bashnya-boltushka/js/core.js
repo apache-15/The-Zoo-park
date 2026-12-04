@@ -57,6 +57,9 @@ function stopTimer() {
 }
 
 function saveResult(diff, gameIndex, stars){
+
+    if(teacherMode) return;
+
     const users = getUsers();
     const u = users[user]
 
@@ -100,7 +103,7 @@ function showResult(title, stars, onAgain) {
         '<p class="stars">' + starsHtml(stars) + '</p>' +
         '<div class="row">' +
             '<button class="btn" id="btn-again">Ещё раз</button>' +
-            '<button class="btn" id="btn-to-menu">В меню</button>' +
+            '<button class="btn" id="btn-to-menu">К уровням</button>' +
         '</div>' +
         '</div>';
 
@@ -112,8 +115,7 @@ function showResult(title, stars, onAgain) {
     };
     $('btn-to-menu').onclick = () => {
         overlay.remove();
-        stopGame();
-        showMenu();
+        goToLevels();
     };
 }
 
@@ -129,6 +131,11 @@ function stopGame() {
 function goHome() {
     stopGame();
     showMenu();
+}
+
+function goToLevels(){
+    stopGame();
+    showLevels();
 }
 
 //универсальное модальное окно

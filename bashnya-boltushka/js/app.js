@@ -44,7 +44,7 @@ if (remembered && getUsers()[remembered]) {
 }
 
 $('btn-menu-nav').onclick = goHome;
-$('btn-exit-game').onclick = goHome;
+$('btn-exit-game').onclick = goToLevels;
 
 document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
@@ -55,7 +55,7 @@ document.addEventListener('keydown', e => {
         const btn = modal.querySelector('#btn-to-menu, #btn-modal-close');
         if (btn) btn.click();
     } else if (running) {
-        goHome();
+        goToLevels();
     }
 });
 
