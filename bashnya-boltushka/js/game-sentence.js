@@ -208,10 +208,7 @@ function win() {
     const stars = mistakes === 0 ? 3 : (mistakes <= STARS_RULES.twoStarMistakes ? 2 : 1);
 
     // Сохраняем лучший результат на этой сложности
-    const users = getUsers();
-    const arr = users[user].stars[gameDiff];
-    arr[gameIndex] = Math.max(arr[gameIndex], stars);
-    saveUsers(users);
+    saveResult(gameDiff, gameIndex, stars);
 
     showResult(MESSAGES.winTitle, stars, () => startSentenceGame(gameDiff, gameIndex));
 }

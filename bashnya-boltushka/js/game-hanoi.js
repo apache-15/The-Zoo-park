@@ -197,10 +197,7 @@ function hanoiWin() {
     if (hanoiMoves <= optimum) stars = 3;
     else if (hanoiMoves <= optimum * 1.5) stars = 2;
 
-    const users = getUsers();
-    const arr = users[user].stars[hanoiDiff];
-    arr[hanoiIndex] = Math.max(arr[hanoiIndex], stars);
-    saveUsers(users);
+    saveResult(gameDiff, gameIndex, stars);
 
     showResult(MESSAGES.winTitle, stars, function () {
         startHanoiGame(hanoiDiff, hanoiIndex);

@@ -134,13 +134,9 @@ const STAR_IMG = 'images/star.png';
 
 
 const MESSAGES = {
-    helloNew: 'Добро пожаловать',
-    helloBack: 'С возвращением',
     nameRule: 'Имя: 3–15 символов (буквы, цифры, _)',
     passRule: 'Пароль: минимум 4 символа',
-    nameTaken: 'Это имя уже занято',
-    noUser: 'Пользователь не найден',
-    badPass: 'Неверный пароль',
+    wrongPass: 'Такое имя уже есть, но пароль не совпадает',
     winTitle: 'Уровень пройден!',
     loseTitle: 'Время вышло!',
     loseBuilder: 'Башня рухнула!',

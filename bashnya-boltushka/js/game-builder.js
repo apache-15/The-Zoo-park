@@ -233,11 +233,8 @@ function builderWin(){
     stopTimer();
 
     const stars = BUILDER_MAX_MISTAKES - builderMistakes;
-    const users = getUsers();
-    const savedStars = users[user].stars[builderDiff];
-
-    savedStars[builderIndex] = Math.max(savedStars[builderIndex], stars);
-    saveUsers(users);
+    
+    saveResult(gameDiff, gameIndex, stars);
 
     showResult(MESSAGES.winTitle, stars, builderRestart);
 }

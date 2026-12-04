@@ -16,6 +16,7 @@
       </div>
       <span id="user-name" class="user-name"></span>
       <nav class="nav">
+        <button class="btn btn-small" id="btn-rating">Рейтинг</button>
         <button class="btn btn-small" id="btn-rules">Правила</button>
         <button class="btn btn-small" id="btn-teacher">Режим преподавателя</button>
         <button class="btn btn-small" id="btn-menu-nav">На главную</button>
@@ -28,30 +29,19 @@
     <!-- вход / регистрация -->
     <section id="screen-auth" class="screen hidden">
       <h1>Башня-болтушка</h1>
-      <p class="subtitle">Тренажёр английского: собирай башни из слов</p>
+      <p class="subtitle">БАШНИ - наше всё!</p>
 
       <div class="card">
-        <div id="auth-tabs" class="tabs">
-          <button class="tab active" data-tab="login">Вход</button>
-          <button class="tab" data-tab="register">Регистрация</button>
-        </div>
-
-        <form id="form-login">
-          <input type="text" id="login-name" placeholder="Имя игрока" maxlength="15">
-          <input type="password" id="login-pass" placeholder="Пароль">
-          <p class="form-error" id="login-error"></p>
+        <form id="form-auth">
+          <input type="text" id="auth-name" placeholder="Имя игрока" maxlength="15">
+          <input type="password" id="auth-pass" placeholder="Пароль">
+          <p class="form-error" id="auth-error"></p>
           <button type="submit" class="btn">Войти</button>
-        </form>
-
-        <form id="form-register" class="hidden">
-          <input type="text" id="reg-name" placeholder="Имя игрока" maxlength="15">
-          <input type="password" id="reg-pass" placeholder="Пароль">
-          <p class="form-error" id="reg-error"></p>
-          <button type="submit" class="btn">Создать аккаунт</button>
         </form>
 
         <p class="hint-line">Имя: 3–15 символов (буквы, цифры, _). Пароль: от 4 символов.</p>
       </div>
+
     </section>
 
     <!-- выбор сложности -->

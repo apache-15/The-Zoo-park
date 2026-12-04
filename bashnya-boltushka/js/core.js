@@ -31,11 +31,12 @@ function randomRingColor() {
 }
 
 //Таймер
-const timer = { id: null, left: 0, onEnd: null };
+const timer = { id: null, left: 0, onEnd: null, startedAt: 0 };
 
 function startTimer(seconds, onEnd) {
     stopTimer();
     timer.left = seconds;
+    timer.startedAt = Date.now();
     timer.onEnd = onEnd;
     updateTimerView();
     timer.id = setInterval(() => {
@@ -53,6 +54,18 @@ function stopTimer() {
         clearInterval(timer.id);
         timer.id = null;
     }
+}
+
+function saveResult(diff, gameIndex, stars){
+    const users = getUsers();
+    const u = users[user]
+
+    const seconds = Math.round((Date.now() - timer.startedAt) / 100) / 10;//время прохождения уровня
+    u.stars[diff][gameIndex] = Math.max(u.stars[diff][gameIndex], stars);
+
+    if (!u.times[diff][gameIndex] || seconds < u.times[diff][gameIndex]) u.times[diff][gameIndex] = seconds;
+
+    saveUsers(users);
 }
 
 // Золотое кольцо в «Дожде слов» добавляет время

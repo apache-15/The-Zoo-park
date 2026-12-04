@@ -6,7 +6,7 @@ let currentDiff = null; // выбранная сложность, id из DIFFIC
 // Экран выбора сложности. Вызывается из auth.js после входа
 function showMenu() {
     currentDiff = null;
-    $('hello').textContent = hello + ', ' + user + '!';
+    $('hello').textContent = 'Привет, ' + user + '!';
 
     const box = $('difficulty-list');
     box.innerHTML = '';
@@ -79,3 +79,46 @@ function showRules() {
     });
     openModal(html, true);
 }
+
+function showRating(){
+
+    const users = getUsers();
+
+    //построение таблицы
+    let html = '<h2>Рейтинг: лучшее время</h2>';
+    html += '<table class="rating-table"><tr><th></th>';
+    DIFFICULTIES.forEach(d => { html += '<th>' + d.name + '</th>'; });
+    html += '</tr>';
+
+    GAMES.forEach((g, gameIndex) =>{
+
+        html += '<tr><th>' + g.name + '</th>';
+        DIFFICULTIES.forEach(d => {
+            //все игроки, у которых есть время в этой игре на этой сложности
+            const list = [];
+            for (const name in users) {
+                const times = users[name].times;
+                const time = times && times[d.id][gameIndex];
+                if (time) list.push({ name: name, time: time });
+            }
+            list.sort((a, b) => a.time - b.time);//сортировка от меньшего
+
+            html += '<td>';
+            for (let place = 0; place < 3; place++) {
+                if (list[place]) html += (place + 1) + '. ' + list[place].name + ' - ' + list[place].time + ' с<br>';
+                else html += (place + 1) + '. -<br>';
+            }
+            html += '</td>';
+        });
+
+        html += '</tr>';
+    });
+
+    html += '</table>';
+    
+
+    openModal(html, true);
+    
+}
+
+

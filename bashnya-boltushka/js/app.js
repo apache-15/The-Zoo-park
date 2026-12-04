@@ -48,3 +48,5 @@ updateTeacherButton();
 
 //показ правил
 $('btn-rules').onclick = showRules;
+//показ рейтинга
+$('btn-rating').onclick = showRating;
