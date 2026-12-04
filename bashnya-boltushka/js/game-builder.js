@@ -234,7 +234,7 @@ function builderWin(){
 
     const stars = BUILDER_MAX_MISTAKES - builderMistakes;
     
-    saveResult(gameDiff, gameIndex, stars);
+    saveResult(builderDiff, builderIndex, stars);
 
     showResult(MESSAGES.winTitle, stars, builderRestart);
 }
