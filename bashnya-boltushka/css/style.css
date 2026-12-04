@@ -350,6 +350,7 @@ input:focus { outline: none; box-shadow: 0 0 0 0.25em var(--color-accent); }
     padding: 0;
     border-radius: 18px;
     cursor: default;
+    touch-action: none;
 }
 
 /* Подсветка зоны при перетаскивании (пригодится на следующем этапе) */

@@ -98,6 +98,7 @@ function renderHanoi(){
                 el.draggable = true;
                 el.ondragstart = function (e) { startDrag(e, el, r); };
                 el.ondragend = function () { endDrag(el); };
+                enableTouchDrag(el, r);
             }
 
             peg.appendChild(el);
@@ -150,6 +151,84 @@ function setupPeg(peg, r) {
         if (canMove(from, r)) moveRing(from, r);
         else shakeTop(from);
     };
+}
+
+function enableTouchDrag(el, fromPeg) {
+    let startX = 0, startY = 0;
+    let dragging = false;
+    let savedMargin = '', savedBottom = '';
+
+    function restoreStyles() {
+        el.style.position = '';
+        el.style.left = '';
+        el.style.top = '';
+        el.style.marginLeft = savedMargin;
+        el.style.bottom = savedBottom;
+        el.style.pointerEvents = '';
+        el.style.zIndex = '';
+    }
+
+    function endDrag() {
+        restoreStyles();
+        hanoiFrom = -1;
+        clearHanoiMarks();
+    }
+
+    el.addEventListener('touchstart', e => {
+        if (!running || e.touches.length !== 1) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+    }, { passive: true });
+
+    el.addEventListener('touchmove', e => {
+        if (!running || e.touches.length !== 1) return;
+        const t = e.touches[0];
+
+        if (!dragging) {
+            // сдвиг < 10px — это тап, а не drag
+            if (Math.abs(t.clientX - startX) < 10 &&
+                Math.abs(t.clientY - startY) < 10) return;
+            dragging = true;
+            hanoiFrom = fromPeg;
+
+            // запоминаем и обнуляем позиционные стили, чтобы таскать за «центр»
+            savedMargin = el.style.marginLeft;
+            savedBottom = el.style.bottom;
+            el.style.position = 'fixed';
+            el.style.marginLeft = '0';
+            el.style.bottom = 'auto';
+            el.style.pointerEvents = 'none'; // палец «видит» стержень под кольцом
+            el.style.zIndex = '1000';
+        }
+        e.preventDefault();
+        el.style.left = (t.clientX - el.offsetWidth  / 2) + 'px';
+        el.style.top  = (t.clientY - el.offsetHeight / 2) + 'px';
+    }, { passive: false });
+
+    el.addEventListener('touchend', e => {
+        if (!dragging) return;
+        dragging = false;
+
+        const last = e.changedTouches[0];
+        const target = document.elementFromPoint(last.clientX, last.clientY);
+        const peg = target ? target.closest('.peg') : null;
+        const from = hanoiFrom;      // сохраняем до endDrag(), там он сбросится
+
+        endDrag();
+
+        if (!peg || !running || from === -1) return;
+        const to = hanoiPegs.indexOf(peg);
+        if (to === -1 || to === from) return;
+
+        if (canMove(from, to)) moveRing(from, to);
+        else shakeTop(from);
+    });
+
+    el.addEventListener('touchcancel', () => {
+        if (!dragging) return;
+        dragging = false;
+        endDrag();
+    });
 }
 
 // Можно ли переложить верхнее кольцо со стержня from на стержень to
