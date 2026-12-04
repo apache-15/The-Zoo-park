@@ -156,23 +156,7 @@ function setupPeg(peg, r) {
 function enableTouchDrag(el, fromPeg) {
     let startX = 0, startY = 0;
     let dragging = false;
-    let savedMargin = '', savedBottom = '';
-
-    function restoreStyles() {
-        el.style.position = '';
-        el.style.left = '';
-        el.style.top = '';
-        el.style.marginLeft = savedMargin;
-        el.style.bottom = savedBottom;
-        el.style.pointerEvents = '';
-        el.style.zIndex = '';
-    }
-
-    function endDrag() {
-        restoreStyles();
-        hanoiFrom = -1;
-        clearHanoiMarks();
-    }
+    let clone = null;
 
     el.addEventListener('touchstart', e => {
         if (!running || e.touches.length !== 1) return;
@@ -185,24 +169,25 @@ function enableTouchDrag(el, fromPeg) {
         const t = e.touches[0];
 
         if (!dragging) {
-            // сдвиг < 10px — это тап, а не drag
             if (Math.abs(t.clientX - startX) < 10 &&
                 Math.abs(t.clientY - startY) < 10) return;
             dragging = true;
             hanoiFrom = fromPeg;
 
-            // запоминаем и обнуляем позиционные стили, чтобы таскать за «центр»
-            savedMargin = el.style.marginLeft;
-            savedBottom = el.style.bottom;
-            el.style.position = 'fixed';
-            el.style.marginLeft = '0';
-            el.style.bottom = 'auto';
-            el.style.pointerEvents = 'none'; // палец «видит» стержень под кольцом
-            el.style.zIndex = '1000';
+            // Клон: position: fixed в body — его не режет overflow родителя
+            const r = el.getBoundingClientRect();
+            clone = el.cloneNode(true);
+            clone.style.cssText =
+                'position:fixed;margin:0;pointer-events:none;z-index:9999;' +
+                'left:' + r.left + 'px;top:' + r.top + 'px;' +
+                'width:' + r.width + 'px;height:' + r.height + 'px;';
+            document.body.appendChild(clone);
+
+            el.style.visibility = 'hidden';
         }
         e.preventDefault();
-        el.style.left = (t.clientX - el.offsetWidth  / 2) + 'px';
-        el.style.top  = (t.clientY - el.offsetHeight / 2) + 'px';
+        clone.style.left = (t.clientX - clone.offsetWidth  / 2) + 'px';
+        clone.style.top  = (t.clientY - clone.offsetHeight / 2) + 'px';
     }, { passive: false });
 
     el.addEventListener('touchend', e => {
@@ -210,11 +195,15 @@ function enableTouchDrag(el, fromPeg) {
         dragging = false;
 
         const last = e.changedTouches[0];
+        // оригинал скрыт через visibility — elementFromPoint его пропускает
         const target = document.elementFromPoint(last.clientX, last.clientY);
         const peg = target ? target.closest('.peg') : null;
-        const from = hanoiFrom;      // сохраняем до endDrag(), там он сбросится
+        const from = hanoiFrom;
 
-        endDrag();
+        if (clone) { clone.remove(); clone = null; }
+        el.style.visibility = '';
+        hanoiFrom = -1;
+        clearHanoiMarks();
 
         if (!peg || !running || from === -1) return;
         const to = hanoiPegs.indexOf(peg);
@@ -227,7 +216,10 @@ function enableTouchDrag(el, fromPeg) {
     el.addEventListener('touchcancel', () => {
         if (!dragging) return;
         dragging = false;
-        endDrag();
+        if (clone) { clone.remove(); clone = null; }
+        el.style.visibility = '';
+        hanoiFrom = -1;
+        clearHanoiMarks();
     });
 }
 
