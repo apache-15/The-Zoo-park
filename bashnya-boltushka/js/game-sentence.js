@@ -124,6 +124,7 @@ function createRing(word) {
     $('sky').appendChild(el);
     el.style.left = Math.random() * ($('field').clientWidth - el.offsetWidth) + 'px';
     el.style.top = '-44px';
+    el.style.zIndex = 2;
 
     const ring = { el: el, y: -44, word: word };
 
