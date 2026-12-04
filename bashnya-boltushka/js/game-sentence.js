@@ -189,15 +189,23 @@ function clickRing(ring) {
 }
 
 function addToTower(word, color) {
-    const width = Math.round(400 - step * (400 - 200) / Math.max(words.length - 1, 1));
+    //на телефоне кольца сужаются
+    const field = $('field');
+    const maxW = Math.min(400, field.clientWidth - 24);
+    const minW = Math.min(200, maxW * 0.55);
+    const width = Math.round(maxW - step * (maxW - minW) / Math.max(words.length - 1, 1));
     const el = document.createElement('div');
     el.className = 'ring tower-ring';
     el.textContent = word;
     el.style.backgroundColor = color;
     el.style.width = width + 'px';
     el.style.left = (-width / 2) + 'px';
-    el.style.bottom = (16 + step * 48) + 'px';
     $('tower').appendChild(el);
+
+    // Шаг по высоте = высота кольца (из CSS) + зазор; если башня не влезает в поле, шаг уменьшается
+    const room = field.clientHeight - 16 - 60;
+    const rowStep = Math.max(el.offsetHeight * 0.7, Math.min(el.offsetHeight + 4, room / words.length));
+    el.style.bottom = (16 + step * rowStep) + 'px';
 }
 
 function win() {

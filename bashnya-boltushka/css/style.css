@@ -439,38 +439,91 @@ input:focus { outline: none; box-shadow: 0 0 0 0.25em var(--color-accent); }
 }
 
 /*Адаптивность*/
+
+/*Компактная игра: узкий экран (телефон) и низкий экран (телефон лёжа)*/
+@media (max-width: 640px), (max-height: 500px) {
+
+    #game-area { min-height: 19em; }
+
+    /* Кольца Дождя слов */
+    .ring { height: 30px; line-height: 30px; font-size: 14px; border-radius: 15px; padding: 0 0.8em; }
+    .ring.special { font-size: 16px; }
+
+    /* Подставка и мачта: мачта «до потолка», лишнее обрезает поле */
+    #stand { width: 240px; margin-left: -120px; }
+    #stand::before { height: 100vh; }
+
+    /* Ханойские башни: зоны чуть шире, стержни ниже, кольца подгоняет JS */
+    .peg { width: 32%; }
+    .peg.target::before { font-size: 0.9em; }
+    .rod { height: 85%; min-height: 250px; }
+    .hanoi-ring { height: 34px; line-height: 34px; font-size: 14px; border-radius: 17px; padding: 0; }
+
+    /* Панель игры: «В меню» и таймер в одной строке, подсказка под ними */
+    .game-panel {
+        grid-template-columns: auto 1fr;
+        grid-template-areas: "btn timer" "center center";
+        gap: 0.2em 0.6em;
+        margin-bottom: 0.5em;
+        padding: 0.4em 0.8em;
+    }
+    .game-panel > .btn { grid-area: btn; justify-self: start; }
+    .game-panel > .timer { grid-area: timer; text-align: right; font-size: 1.2em; white-space: nowrap; }
+    .game-center { grid-area: center; }
+    .game-title { font-size: 0.75em; }
+    .game-hint { font-size: 1.1em; }
+    #hanoi-info { font-size: 1em; text-align: center; }
+}
+
+/*Телефон по ширине*/
 @media (max-width: 640px) {
-    #header { grid-template-columns: 1fr; justify-items: center; padding: 0.7em 1em; }
-    .nav { justify-content: center; }
-    .burger-menu { right: auto; left: 50%; transform: translateX(-50%); }
-    main { margin: 1.2em auto; padding: 0 0.6em; }
+
+    /* Шапка: логотип и имя в одной строке, кнопки ниже */
+    #header {
+        grid-template-columns: 1fr auto;
+        grid-template-areas: "logo user" "nav nav";
+        gap: 0.4em 0.8em;
+        padding: 0.5em 0.8em;
+    }
+    .logo { grid-area: logo; gap: 0.4em; }
+    .logo-img { height: 2em; }
+    .logo-text { font-size: 1.15em; }
+    .user-name { grid-area: user; font-size: 1em; text-align: right; }
+    .nav { grid-area: nav; justify-content: center; gap: 0.4em; }
+
+    /* Выпадающее меню прижато к бургеру и не уезжает за край экрана */
+    .burger-menu { right: auto; left: 0; transform: none; min-width: 15em; }
+
+    main { margin: 0.6em auto; padding: 0 0.6em; }
     .card { padding: 1.2em; }
-    .game-panel { grid-template-columns: 1fr; justify-items: center; }
-    .game-panel .btn { justify-self: center; }
-    .timer { text-align: center; }
-    .ring { height: 36px; line-height: 36px; font-size: 16px; border-radius: 18px; }
-    #stand { width: 260px; margin-left: -130px; }
-    #stand::before { height: 260px; }
-    .rod { height: 190px; }
+    .cards-row { grid-template-columns: 1fr; gap: 0.8em; margin: 1em 0; }
 
-    .modal-wide {
-        width: 94vw;
-        padding: 1em;
-    }
-
-    .modal-wide .rating-table {
-        min-width: 30em;
-    }
-
-    .modal-wide:has(.rating-table) {
-        overflow-x: auto;
-    }
-
-     /* Внутри мобильной модалки чуть компактнее */
+    /* Модальные окна (правила, рейтинг) */
+    .modal { padding: 1.2em; max-width: 92vw; }
+    .modal-wide { width: 94vw; padding: 1em; }
+    .modal-wide .rating-table { min-width: 30em; }   /* таблица шире экрана: листается пальцем */
     .modal-wide h2 { font-size: 1.2em; margin-bottom: 0.4em; }
     .modal-wide h3 { font-size: 0.98em; margin-top: 0.5em; margin-bottom: 0.2em; }
     .modal-wide p  { font-size: 0.85em; line-height: 1.35; }
+}
 
-    
-    
+/* Телефон лёжа (широкий, но низкий экран)*/
+@media (min-width: 641px) and (max-height: 500px) {
+
+    #header { padding: 0.3em 1em; }
+    .logo-img { height: 2em; }
+    .logo-text { font-size: 1.1em; }
+    .user-name { font-size: 1.1em; }
+    main { margin: 0.5em auto; }
+
+    /* Поле ниже, кольца Дождя слов мельче, чтобы игра влезала в экран без прокрутки */
+    #game-area { min-height: 15em; }
+    .ring:not(.hanoi-ring) { height: 26px; line-height: 26px; font-size: 13px; border-radius: 13px; }
+
+    /* Панель игры снова в одну строку */
+    .game-panel {
+        grid-template-columns: 1fr auto 1fr;
+        grid-template-areas: "btn center timer";
+    }
+    .modal-wide { padding: 1em 1.5em; }
 }

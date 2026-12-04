@@ -80,7 +80,10 @@ function renderHanoi(){
         // рисуем снизу вверх
         for (let pos = 0; pos < hanoiTowers[r].length; pos++) {
             const size = hanoiTowers[r][pos];
-            const width = HANOI_VIEW.minW + (size - 1) * HANOI_VIEW.wStep;
+            const maxW = peg.clientWidth * 0.96;
+            const minW = Math.min(HANOI_VIEW.minW, maxW * 0.4);
+            const wStep = hanoiCount > 1 ? Math.min(HANOI_VIEW.wStep, (maxW - minW) / (hanoiCount - 1)) : 0;
+            const width = minW + (size - 1) * wStep;
 
             const el = document.createElement('div');
             el.className = 'ring hanoi-ring';
