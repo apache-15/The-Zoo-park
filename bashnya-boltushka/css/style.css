@@ -471,9 +471,9 @@ input:focus { outline: none; box-shadow: 0 0 0 0.25em var(--color-accent); }
     .modal-wide h3 { font-size: 0.98em; margin-top: 0.5em; margin-bottom: 0.2em; }
     .modal-wide p  { font-size: 0.85em; line-height: 1.35; }
 
-    .modal-body::-webkit-scrollbar,
-    .table-scroll::-webkit-scrollbar{
-        display: none;
-    }
+    
     
 }
+
+*{scrollbar-width: none;}
+*::-webkit-scrollbar{display: none;}
