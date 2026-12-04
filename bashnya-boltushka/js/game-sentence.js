@@ -193,10 +193,12 @@ function addToTower(word, color) {
     const field = $('field');
     const stand = $('stand');
 
-    // ширина подставки - верхняя граница;
-    const standW = stand ? stand.offsetWidth : 400;
-    const maxW = Math.max(120, Math.min(standW - 20, field.clientWidth - 24));
-    const minW = Math.min(200, maxW * 0.55);
+    
+    const standW = stand ? (parseFloat(getComputedStyle(stand).width) || 400) : 400;
+
+    //Кольцо не шире подставки
+    const maxW = Math.max(100, Math.min(standW - 20, field.clientWidth - 20));
+    const minW = Math.max(80, maxW * 0.55);
     const width = Math.round(maxW - step * (maxW - minW) / Math.max(words.length - 1, 1));
 
     const el = document.createElement('div');
@@ -207,6 +209,7 @@ function addToTower(word, color) {
     el.style.left = (-width / 2) + 'px';
     $('tower').appendChild(el);
 
+    
     const ringH = el.offsetHeight;
     const usable = Math.max(field.clientHeight - 16 - 12, ringH);
     const rowStep = Math.min(ringH + 4, usable / words.length);

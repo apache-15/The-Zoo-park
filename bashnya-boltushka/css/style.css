@@ -234,8 +234,8 @@ input:focus { outline: none; box-shadow: 0 0 0 0.25em var(--color-accent); }
 #field::before {
     content: '';
     position: absolute;
-    top: 10%;                 /* верх стержня на 10% от верха поля */
-    bottom: 16px;             /* низ стержня — на верх подставки */
+    top: 10%;
+    bottom: 16px;
     left: 50%;
     width: 14px;
     margin-left: -7px;
