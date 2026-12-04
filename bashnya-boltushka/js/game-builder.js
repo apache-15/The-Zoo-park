@@ -44,6 +44,18 @@ function startBuilderGame(diff, i){
     builderInfo.id = 'field-info';
     builderField.appendChild(builderInfo);
 
+    //кнопка для телефонов
+    const holdBtn = document.createElement('button');
+    holdBtn.id = 'builder-hold';
+    holdBtn.type = 'button';
+    holdBtn.textContent = 'ДЕРЖИ';
+    holdBtn.onpointerdown = (e) => {
+        e.preventDefault();
+        holdBtn.classList.add('active');
+        builderPressStart();
+    };
+    builderField.appendChild(holdBtn);
+
     $('game-area').innerHTML= '';
     $('game-area').appendChild(builderField);
 
@@ -120,28 +132,41 @@ function updateBuilderInfo() {
     builderInfo.innerHTML = 'Этаж: ' + builderFloorsDone + ' из ' + builderFloorsToBuild + ' ' + starsHtml(livesLeft);
 }
 
-document.addEventListener('keydown', function(e){
-
-    if(e.code!== 'Space' || !running || !$('builder-field')) return;
-    if(builderHolding || !builderBlock) return; // при удержании клавиши события повторяются, второй раз не стартуем
-    
+function builderPressStart() {
+    if (!running || !$('builder-field')) return;
+    if (builderHolding || !builderBlock) return;
     builderHolding = true;
     builderLastTime = 0;
-
-    if(!builderLoopActive){
-        builderLoopActive =true;
+    if (!builderLoopActive) {
+        builderLoopActive = true;
         requestAnimationFrame(builderLoop);
-
     }
-});
+}
 
-document.addEventListener('keyup', function(e){
-    if(e.code!=="Space" || !running || !$('builder-field')) return;
-    if(!builderHolding) return;
+function builderPressEnd() {
+    const btn = $('builder-hold');
+    if (btn) btn.classList.remove('active');
 
+    if (!running || !$('builder-field')) return;
+    if (!builderHolding) return;
     builderHolding = false;
     if (builderBlock) builderRelease();
+}
+
+document.addEventListener('keydown', function (e) {
+    if (e.code !== 'Space') return;
+    e.preventDefault();
+    builderPressStart();
 });
+
+document.addEventListener('keyup', function (e) {
+    if (e.code !== 'Space') return;
+    builderPressEnd();
+});
+
+// Отпускание пальца/мыши в любом месте экрана — надёжнее, чем ловить только на кнопке
+document.addEventListener('pointerup', builderPressEnd);
+document.addEventListener('pointercancel', builderPressEnd);
 
 function builderLoop(time){
 
