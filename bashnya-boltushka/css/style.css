@@ -444,7 +444,7 @@ input:focus { outline: none; box-shadow: 0 0 0 0.25em var(--color-accent); }
 /*Компактная игра: узкий экран (телефон) и низкий экран (телефон лёжа)*/
 @media (max-width: 640px), (max-height: 500px) {
 
-    #game-area { min-height: 60%; }
+    #game-area { min-height: 19em; }
 
     /* Кольца Дождя слов */
     .ring { height: 30px; line-height: 30px; font-size: 14px; border-radius: 15px; padding: 0 0.8em; }
