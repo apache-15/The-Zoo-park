@@ -190,11 +190,15 @@ function clickRing(ring) {
 }
 
 function addToTower(word, color) {
-    //на телефоне кольца сужаются
     const field = $('field');
-    const maxW = Math.min(400, field.clientWidth - 24);
+    const stand = $('stand');
+
+    // ширина подставки - верхняя граница;
+    const standW = stand ? stand.offsetWidth : 400;
+    const maxW = Math.max(120, Math.min(standW - 20, field.clientWidth - 24));
     const minW = Math.min(200, maxW * 0.55);
     const width = Math.round(maxW - step * (maxW - minW) / Math.max(words.length - 1, 1));
+
     const el = document.createElement('div');
     el.className = 'ring tower-ring';
     el.textContent = word;
@@ -203,11 +207,12 @@ function addToTower(word, color) {
     el.style.left = (-width / 2) + 'px';
     $('tower').appendChild(el);
 
-    // Шаг по высоте = высота кольца (из CSS) + зазор; если башня не влезает в поле, шаг уменьшается
-    const room = field.clientHeight - 16 - 60;
-    const rowStep = Math.max(el.offsetHeight * 0.7, Math.min(el.offsetHeight + 4, room / words.length));
+    const ringH = el.offsetHeight;
+    const usable = Math.max(field.clientHeight - 16 - 12, ringH);
+    const rowStep = Math.min(ringH + 4, usable / words.length);
     el.style.bottom = (16 + step * rowStep) + 'px';
 }
+
 
 function win() {
     running = false;
