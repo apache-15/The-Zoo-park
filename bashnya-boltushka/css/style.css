@@ -374,5 +374,26 @@ input:focus { outline: none; box-shadow: 0 0 0 0.25em var(--color-accent); }
     #stand { width: 260px; margin-left: -130px; }
     #stand::before { height: 260px; }
     .rod { height: 190px; }
+
+    .modal-wide {
+        max-height: 90dvh;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
+        padding: 1.2em 1.2em;
+    }
+
+    .modal-wide .rating-table {
+        min-width: 30em;
+    }
+
+    .modal-wide:has(.rating-table) {
+        overflow-x: auto;
+    }
+
+     /* Внутри мобильной модалки чуть компактнее */
+    .modal-wide h2 { font-size: 1.2em; margin-bottom: 0.4em; }
+    .modal-wide h3 { font-size: 0.98em; margin-top: 0.5em; margin-bottom: 0.2em; }
+    .modal-wide p  { font-size: 0.85em; line-height: 1.35; }
     
 }
