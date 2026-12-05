@@ -93,7 +93,7 @@ function drawFloor(floorNumber, width, color) {
     floor.style.height = builderFloorHeight + 'px';
     floor.style.lineHeight = builderFloorHeight + 'px';
     floor.style.borderRadius = (builderFloorHeight / 2) + 'px';
-    floor.style.left = ((builderField.clientWidth - width) / 2) + 'px';   // по центру поля
+    floor.style.left = ((builderField.clientWidth - width) / 2) + 'px';// по центру поля
     floor.style.bottom = (floorNumber * builderFloorHeight) + 'px';
     floor.style.backgroundColor = color;
     builderField.appendChild(floor);

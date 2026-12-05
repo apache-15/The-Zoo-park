@@ -1,7 +1,7 @@
 //  APP: точка входа. Выполняется последним — все модули уже готовы.
 
 
-// 1. Подготовка: модули настраивают свои обработчики
+// инициализация кода
 initAuth();
 
 // Бургер-меню
@@ -15,7 +15,7 @@ function closeBurger() {
 }
 
 burgerBtn.onclick = (e) => {
-    e.stopPropagation();// чтобы клик не улетел в document
+    
     const isOpen = !burgerMenu.classList.contains('hidden');
     if (isOpen) {
         closeBurger();
@@ -26,7 +26,7 @@ burgerBtn.onclick = (e) => {
     }
 };
 
-// Клик вне меню — закрыть
+// Клик вне меню - закрыть
 document.addEventListener('click', (e) => {
     if (burgerMenu.classList.contains('hidden')) return;
     if (burgerBtn.contains(e.target)) return;// клик по кнопке обрабатывается выше
@@ -35,10 +35,10 @@ document.addEventListener('click', (e) => {
 });
 
 
-// 2. "main"
+// "main"
 const remembered = localStorage.getItem(CURRENT_KEY);
 if (remembered && getUsers()[remembered]) {
-    enter(remembered);       // автологин запомненного игрока
+    enter(remembered);// автологин запомненного игрока
 } else {
     show('screen-auth');// первого запуска - экран входа
 }

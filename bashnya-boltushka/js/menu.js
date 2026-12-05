@@ -36,7 +36,7 @@ function showLevels() {
     GAMES.forEach((g, i) => {
         const stars = u.stars[currentDiff][i];
 
-        // Лёгкий уровень открыт всегда; остальные — если та же игра
+        // Лёгкий уровень открыт всегда; остальные - если та же игра
         // на предыдущей сложности пройдена хотя бы на одну звезду
         const prevId = dIndex > 0 ? DIFFICULTIES[dIndex - 1].id : null;
         const opened = teacherMode || prevId === null || u.stars[prevId][i] > 0;

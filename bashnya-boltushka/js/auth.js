@@ -1,9 +1,9 @@
-//  AUTH: регистрация, вход, автологин-подготовка, выход из аккаунта
+//  AUTH регистрация, вход, автологин-подготовка, выход из аккаунта
 
 
-let user = null;// имя вошедшего игрока
+let user = null;//имя вошедшего игрока
 
-// Правило имени: 3–15 символов, буквы (русские тоже), цифры, подчёркивание
+//3–15 символов, буквы (русские тоже), цифры, подчёркивание
 const NAME_RE = /^[\wа-яё]{3,15}$/i;
 
 function initAuth() {
@@ -13,7 +13,6 @@ function initAuth() {
     const pass = $('auth-pass').value;
     const users = getUsers();
 
-    //Проверяем формат
     if (!NAME_RE.test(name)) return $('auth-error').textContent = MESSAGES.nameRule;
     if (pass.length < 4)     return $('auth-error').textContent = MESSAGES.passRule;
 
