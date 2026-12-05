@@ -476,8 +476,21 @@ input:focus { outline: none; box-shadow: 0 0 0 0.25em var(--color-accent); }
 }
 
 /*Телефон по ширине*/
+/*Телефон по ширине*/
 @media (max-width: 640px) {
-    
+
+    /* Больше вертикали под поле, страница не прыгает */
+    body { overflow: hidden; }
+    #screen-game { min-height: 0; }
+
+    /* Фиксированная высота игрового поля */
+    #game-area {
+        flex: none;
+        height: calc(100dvh - 200px);
+    }
+
+    /* Компактная панель игры */
+    .game-panel { padding: 0.3em 0.6em; margin-bottom: 0.4em; }
 
     /* Шапка: логотип и имя в одной строке, кнопки ниже */
     #header {
@@ -495,19 +508,18 @@ input:focus { outline: none; box-shadow: 0 0 0 0.25em var(--color-accent); }
     /* Выпадающее меню прижато к бургеру и не уезжает за край экрана */
     .burger-menu { right: auto; left: 0; transform: none; min-width: 15em; }
 
-    main { margin: 0.6em auto; padding: 0 0.6em; }
+    main { margin: 0.4em auto; padding: 0 0.6em; }
     .card { padding: 1.2em; }
     .cards-row { grid-template-columns: 1fr; gap: 0.8em; margin: 1em 0; }
 
     /* Модальные окна (правила, рейтинг) */
     .modal { padding: 1.2em; max-width: 92vw; }
     .modal-wide { width: 94vw; padding: 1em; }
-    .modal-wide .rating-table { min-width: 30em; }   /* таблица шире экрана: листается пальцем */
+    .modal-wide .rating-table { min-width: 30em; }
     .modal-wide h2 { font-size: 1.2em; margin-bottom: 0.4em; }
     .modal-wide h3 { font-size: 0.98em; margin-top: 0.5em; margin-bottom: 0.2em; }
     .modal-wide p  { font-size: 0.85em; line-height: 1.35; }
 }
-
 /* Стиль для кнопки в игре строитель для телефонов */
 #builder-hold {
     position: absolute;
