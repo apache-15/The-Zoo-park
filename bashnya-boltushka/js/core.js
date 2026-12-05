@@ -23,6 +23,7 @@ function saveUsers(users) {
 function show(id) {
     document.querySelectorAll('.screen').forEach(s => s.classList.add('hidden'));
     $(id).classList.remove('hidden');
+    document.body.classList.toggle('in-game', id === 'screen-game');
 }
 
 // Случайный цвет кольца(из константного набора)
