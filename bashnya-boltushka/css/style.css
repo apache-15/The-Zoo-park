@@ -205,7 +205,7 @@ input:focus { outline: none; box-shadow: 0 0 0 0.25em var(--color-accent); }
 
 
 #screen-game { flex: 1; display: flex; flex-direction: column; min-height: 0; }
-#game-area { flex: 1; display: flex; height: auto; min-height: 70%; }
+#game-area { flex: 1; display: flex; min-height: 0; }
 
 .play-field {
     flex: 1;
@@ -477,6 +477,12 @@ input:focus { outline: none; box-shadow: 0 0 0 0.25em var(--color-accent); }
 /*Телефон по ширине*/
 @media (max-width: 640px) {
 
+    body { overflow: hidden; }
+    main { margin: 0.4em auto; }
+    #screen-game { min-height: 0; }
+    .game-panel { padding: 0.3em 0.6em; margin-bottom: 0.4em; }
+    #game-area { min-height: calc(100dvh - 210px); }
+
     /* Шапка: логотип и имя в одной строке, кнопки ниже */
     #header {
         grid-template-columns: 1fr auto;
@@ -520,10 +526,14 @@ input:focus { outline: none; box-shadow: 0 0 0 0.25em var(--color-accent); }
     line-height: 5em;
     text-align: center;
     display: none;
+    z-index: 10;
+
     touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
     user-select: none;
     -webkit-touch-callout: none;
-    z-index: 10;
+    outline: none;
 }
 #builder-hold.active { background: var(--color-primary); transform: scale(0.95); }
 @media (pointer: coarse) { #builder-hold { display: block; } }
