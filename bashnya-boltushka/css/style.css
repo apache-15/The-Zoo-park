@@ -509,13 +509,15 @@ input:focus { outline: none; box-shadow: 0 0 0 0.25em var(--color-accent); }
 /* Стиль для кнопки в игре строитель для телефонов */
 #builder-hold {
     position: absolute;
-    right: 0.7em; bottom: 0.5em;
+    right: 1em; bottom: 1em;
     width: 5em; height: 5em;
     border: 0.2em solid var(--color-white);
     border-radius: 50%;
     background: var(--color-accent);
     color: var(--color-white);
     font: inherit; font-weight: bold;
+    padding: 0;
+    line-height: 1;
     display: none; align-items: center; justify-content: center;
     cursor: pointer;
     user-select: none; -webkit-touch-callout: none;
