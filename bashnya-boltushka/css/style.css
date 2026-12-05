@@ -531,13 +531,5 @@ input:focus { outline: none; box-shadow: 0 0 0 0.25em var(--color-accent); }
     -webkit-touch-callout: none;
     outline: none;
 }
-
-@media (min-width: 641px) and (max-height: 500px) {
-    .game-panel {
-        grid-template-columns: 1fr auto 1fr;
-        grid-template-areas: "btn center timer";
-    }
-}
-
 #builder-hold.active { background: var(--color-primary); transform: scale(0.95); }
 @media (pointer: coarse) { #builder-hold { display: block; } }

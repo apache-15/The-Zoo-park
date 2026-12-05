@@ -65,7 +65,6 @@ function startHanoiGame(diff,i){
     show('screen-game');
     startTimer(HANOI_SETTINGS[diff].time, onTimeOut);
 
-    updateHanoiInfo();
     renderHanoi();
     running = true;
 }
@@ -77,11 +76,6 @@ function renderHanoi(){
         // убираем старые кольца этого стержня (сам стержень .rod остаётся)
         const old = peg.querySelectorAll('.hanoi-ring');
         for (let k = 0; k < old.length; k++) old[k].remove();
-
-        // высоту кольца и шаг подгоняем под высоту стержня
-        const rodHeight = peg.clientHeight - 32;
-        const rowStep = Math.min(HANOI_VIEW.step, Math.floor(rodHeight / hanoiCount));
-        const ringHeight = Math.min(36, rowStep - 3);
 
         // рисуем снизу вверх
         for (let pos = 0; pos < hanoiTowers[r].length; pos++) {
@@ -96,10 +90,7 @@ function renderHanoi(){
             el.textContent = size;
             el.style.width = width + 'px';
             el.style.marginLeft = (-width / 2) + 'px';
-            el.style.height = ringHeight + 'px';
-            el.style.lineHeight = ringHeight + 'px';
-            el.style.borderRadius = (ringHeight / 2) + 'px';
-            el.style.bottom = (pos * rowStep) + 'px';
+            el.style.bottom = (pos * HANOI_VIEW.step) + 'px';
             el.style.backgroundColor = RING_COLORS[(size + hanoiShift) % RING_COLORS.length];
 
             // тянуть можно только верхнее кольцо стержня
