@@ -517,12 +517,11 @@ input:focus { outline: none; box-shadow: 0 0 0 0.25em var(--color-accent); }
     color: var(--color-white);
     font: inherit; font-weight: bold;
     padding: 0;
-    line-height: 1;
-    display: none; align-items: center; justify-content: center;
-    cursor: pointer;
-    user-select: none; -webkit-touch-callout: none;
+    line-height: 5em;
+    text-align: center;
+    display: none;
     touch-action: none;
     z-index: 10;
 }
 #builder-hold.active { background: var(--color-primary); transform: scale(0.95); }
-@media (pointer: coarse) { #builder-hold { display: flex; } }
+@media (pointer: coarse) { #builder-hold { display: block; } }
